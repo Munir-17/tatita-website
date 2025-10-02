@@ -1,0 +1,146 @@
+import * as React from "react";
+import { Link } from "react-router-dom";
+
+import Box from "@mui/material/Box";
+import SwipeableDrawer from "@mui/material/SwipeableDrawer";
+import Button from "@mui/material/Button";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import MenuIcon from "@mui/icons-material/Menu";
+import CallIcon from "@mui/icons-material/Call";
+import InfoIcon from "@mui/icons-material/Info";
+import SecurityIcon from "@mui/icons-material/Security";
+import WorkIcon from "@mui/icons-material/Work";
+import HomeIcon from "@mui/icons-material/Home";
+
+import Logo from "../../utils/images/icons/logo.jpg";
+
+export default function SwipeableTemporaryDrawer() {
+  const [state, setState] = React.useState({
+    top: false,
+    left: false,
+    bottom: false,
+    right: false,
+  });
+
+  const toggleDrawer = (anchor, open) => (event) => {
+    if (
+      event &&
+      event.type === "keydown" &&
+      (event.key === "Tab" || event.key === "Shift")
+    ) {
+      return;
+    }
+
+    setState({ ...state, [anchor]: open });
+  };
+
+  const list = (anchor) => (
+    <Box
+      sx={{ width: anchor === "top" || anchor === "bottom" ? "auto" : 300 }}
+      role="presentation"
+      onKeyDown={toggleDrawer(anchor, false)}
+    >
+      <List className="flex flex-col items-center">
+        <ListItem disablePadding className="border-b-4 border-sky-700 p-2">
+          <img
+            src={Logo}
+            className="w-24 h-24 mx-2 rounded-full border-4 border-sky-700"
+          />
+        </ListItem>
+        <ListItem disablePadding onClick={toggleDrawer(anchor, false)}>
+          <Link to="/">
+            <ListItemButton>
+              <ListItemIcon>
+                <HomeIcon className="text-sky-700" />
+              </ListItemIcon>
+              <p className="px-0.5 py-1 text-lg font-semibold transition ease-in-out hover:-translate-y-1 hover:scale-110 duration-300 hover:text-sky-700">
+                Home
+              </p>
+            </ListItemButton>
+          </Link>
+        </ListItem>
+        <ListItem disablePadding onClick={toggleDrawer(anchor, false)}>
+          <Link to="/aboutus">
+            <ListItemButton>
+              <ListItemIcon>
+                <InfoIcon className="text-sky-700" />
+              </ListItemIcon>
+              <p className="px-0.5 py-1 text-lg font-semibold transition ease-in-out hover:-translate-y-1 hover:scale-110 duration-300 hover:text-sky-700">
+                About Us
+              </p>
+            </ListItemButton>
+          </Link>
+        </ListItem>
+        <ListItem disablePadding onClick={toggleDrawer(anchor, false)}>
+          <Link to="/services">
+            <ListItemButton>
+              <ListItemIcon>
+                <SecurityIcon className="text-sky-700" />
+              </ListItemIcon>
+              <p className="px-0.5 py-1 text-lg font-semibold transition ease-in-out hover:-translate-y-1 hover:scale-110 duration-300 hover:text-sky-700">
+                Security Services
+              </p>
+            </ListItemButton>
+          </Link>
+        </ListItem>
+        <ListItem disablePadding onClick={toggleDrawer(anchor, false)}>
+          <Link to="/career">
+            <ListItemButton>
+              <ListItemIcon>
+                <WorkIcon className="text-sky-700" />
+              </ListItemIcon>
+              <p className="px-0.5 py-1 text-lg font-semibold transition ease-in-out hover:-translate-y-1 hover:scale-110 duration-300 hover:text-sky-700">
+                Career
+              </p>
+            </ListItemButton>
+          </Link>
+        </ListItem>
+        <ListItem disablePadding onClick={toggleDrawer(anchor, false)}>
+          <Link to="/contactus">
+            <ListItemButton>
+              <ListItemIcon>
+                <CallIcon className="text-sky-700" />
+              </ListItemIcon>
+              <p className="px-0.5 py-1 text-lg font-semibold transition ease-in-out hover:-translate-y-1 hover:scale-110 duration-300 hover:text-sky-700">
+                Contact Us
+              </p>
+            </ListItemButton>
+          </Link>
+        </ListItem>
+      </List>
+    </Box>
+  );
+
+  return (
+    <div className="z-20">
+      <div className="top-4 right-4">
+        {["left"].map((anchor) => (
+          <React.Fragment key={anchor}>
+            <div className="flex w-screen justify-between">
+              <div className="flex justify-center items-center">
+                <img
+                  src={Logo}
+                  className="w-24 h-24 rounded-full mx-5 border-4 border-sky-700 m-5"
+                />
+              </div>
+              <Button onClick={toggleDrawer(anchor, true)}>
+                <MenuIcon fontSize="large" className="text-sky-700" />
+              </Button>
+            </div>
+            <SwipeableDrawer
+              anchor={anchor}
+              open={state[anchor]}
+              onClose={toggleDrawer(anchor, false)}
+              onOpen={toggleDrawer(anchor, true)}
+            >
+              {list(anchor)}
+            </SwipeableDrawer>
+          </React.Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
