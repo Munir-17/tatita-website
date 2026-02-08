@@ -1,4 +1,5 @@
 import ContactUsForm from "../ContactUsForm/ContactUsForm";
+import { FaPhone, FaEnvelope, FaWhatsapp } from "react-icons/fa";
 
 const ContactUsSection = () => {
   return (
@@ -16,6 +17,21 @@ const ContactUsSection = () => {
             promptly and provide you with the support you need. Thank you for
             considering TATITA for your security needs.
           </p>
+          <br />
+          <h3 className="text-2xl font-bold text-sky-700 mb-3">
+            <div className="flex items-center gap-3 mb-2">
+              <FaPhone size={20} /> 
+              <a href="tel:+2630242721801">0242721801</a>
+            </div>
+            <div className="flex items-center gap-3 mb-2">
+              <FaEnvelope size={20} />
+              <a href="mailto:info@tatitasecurity.co.zw">info@tatitasecurity.co.zw</a>
+            </div>
+            <div className="flex items-center gap-3">
+              <FaWhatsapp size={20} />
+              <a href="https://wa.me/26386864530">+26386864530</a>
+            </div>
+          </h3>
         </div>
         <ContactUsForm />
       </div>

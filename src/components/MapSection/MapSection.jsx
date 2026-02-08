@@ -16,15 +16,24 @@ const MapSection = () => {
             assets and provide peace of mind.
           </p>
         </div>
-        <div>
+        {/* <div>
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3798.4237322035046!2d31.07332037514893!3d-17.818760476052656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1931a4d599a27adb%3A0x78d57cf69ec138da!2s30%20Midlothian%20Ave%2C%20Harare!5e0!3m2!1sen!2szw!4v1756052985385!5m2!1sen!2szw"
-            className="rounded-lg shadow-lg w-full h-96"
-            allowFullScreen=""
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3798.3891674242554!2d31.07689707494534!3d-17.82038248314251!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1931bb2b2d61330b%3A0xc5b986b8dd3539ca!2s3%20Renfrew%20Rd%2C%20Harare!5e0!3m2!1sen!2szw!4v1770556333276!5m2!1sen!2szw"
+            width="600" height="450" style="border:0;" allowfullscreen="true" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div> */}
+        <div style={{ width: "100%", maxWidth: "100%", overflow: "hidden" }}>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3798.3891674242554!2d31.07689707494534!3d-17.82038248314251!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1931bb2b2d61330b%3A0xc5b986b8dd3539ca!2s3%20Renfrew%20Rd%2C%20Harare!5e0!3m2!1sen!2szw!4v1770556333276!5m2!1sen!2szw"
+            width="100%"
+            height="450"
+            style={{ border: 0, display: "block" }}
+            allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
+            title="Map"
+          />
         </div>
+
       </div>
     </div>
   );
