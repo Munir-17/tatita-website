@@ -96,7 +96,7 @@ const Footer = () => {
       </a>
 
       <p className="text-center text-white text-xl py-5">
-        Copyright ©2025 munirbro
+        Copyright ©2026 munirbro
       </p>
     </footer>
   );
