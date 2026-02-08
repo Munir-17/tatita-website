@@ -29,7 +29,7 @@ const ContactUsSection = () => {
             </div>
             <div className="flex items-center gap-3">
               <FaWhatsapp size={20} />
-              <a href="https://wa.me/26386864530">+26386864530</a>
+              <a href="https://wa.me/+263786864530">+263786864530</a>
             </div>
           </h3>
         </div>
